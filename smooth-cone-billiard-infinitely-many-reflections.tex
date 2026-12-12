@@ -1,0 +1,335 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+
+\title{A smooth convex cone with semidefinite second fundamental form whose billiard has infinitely many reflections}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Mironov and Yin proved that every billiard trajectory inside a cone over a strictly convex closed $C^3$ hypersurface
+with positive definite second fundamental form has finitely many reflections, and Bialy and Mironov asked whether
+positive semidefiniteness is enough. It is not. In every dimension $n\ge3$ we construct a bounded strictly convex
+domain $D$ in the hyperplane $\{x_n=1\}$ with $C^\infty$ boundary and positive semidefinite second fundamental form
+such that the cone over $D$ has a billiard trajectory with infinitely many transverse reflections. The reflection times
+tend to infinity and the trajectory stays at distance at least one from the vertex. The same cone also has a trajectory
+whose reflections accumulate in finite time. The curvature of the section vanishes to infinite order at the point where
+the reflections accumulate.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\Gamma$ be a closed hypersurface of the affine hyperplane $\mathcal P=\{x\in\R^n: x_n=1\}$ bounding a domain
+$D$, and let $K=\{tp: p\in D,\ t>0\}$ be the open cone over $D$, whose boundary is the cone over $\Gamma$. Mironov and Yin proved that if $\Gamma$ is $C^3$, strictly convex
+and has positive definite second fundamental form at every point, then every billiard trajectory inside $K$ has finitely
+many reflections \cite[Theorem~2]{MYfinite}. The smoothness cannot be lowered to $C^2$: there are $C^2$ convex cones,
+over sections with positive definite second fundamental form, with trajectories having infinitely many reflections in
+finite time \cite[Theorem~1]{MYexample}. Bialy and Mironov asked for which $\Gamma$ every trajectory has finitely many
+reflections, and in particular whether the positive definiteness can be relaxed to positive semidefiniteness
+\cite[\S9.7(3)]{BM}. We show that it cannot.
+
+\begin{theorem}\label{thm:main}
+For every integer $n\ge3$ there is a bounded strictly convex open set $D\subset\mathcal P$ with $C^\infty$ boundary
+$\Gamma=\partial D$, whose second fundamental form in the convex orientation is positive semidefinite, such that the
+open cone $K=\{tp: p\in D,\ t>0\}$ has a unit-speed billiard trajectory, starting at an interior point, with infinitely
+many transverse reflections at times tending to $+\infty$. Along it the distance to the vertex is at least $1$.
+\end{theorem}
+
+The same spherical path, lifted differently, gives a trajectory in the same cone whose reflections accumulate in finite
+time (Remark~\ref{rem:finite}). In dimension three, where $\Gamma$ is a curve and positive semidefiniteness only says
+that its curvature is nonnegative, the content of the theorem is that the curvature is allowed to vanish: for our
+section it vanishes at the accumulation point of the reflections, to infinite order, at every reflection point, and at
+two further points; it is positive elsewhere. The answer concerns only the semidefinite case of \cite[\S9.7(3)]{BM};
+the other parts of that question are listed in Section~\ref{sec:open}.
+
+The construction has two steps. In Section~\ref{sec:slopes} we fix a polygonal path in the plane $\{x_3=1\}$ whose
+vertices accumulate at the origin, and compute, for each vertex, the tangent direction that a boundary curve through
+the vertices must have for the radial projection of the path to the unit sphere to be a billiard path. In
+Section~\ref{sec:interp} we build a $C^\infty$ convex function with these values and slopes at the vertices, flat at
+the origin. Section~\ref{sec:proof} turns the graph into the boundary of a bounded domain in every dimension and lifts
+the spherical billiard path to the cone by the radial rescaling of \cite[Section~2.2]{MYexample}. Theorem and lemma
+numbers of \cite{MYfinite} and \cite{MYexample}, and the section numbers of \cite{BM}, are those of their arXiv
+versions.
+
+\section{Prescribed collisions and tangent slopes}\label{sec:slopes}
+
+Write $|\cdot|$ for the Euclidean norm and $\cdot$ for the Euclidean inner product. Until Section~\ref{sec:proof} we
+work in $\R^3$ and in the plane $\{x_3=1\}$, with affine coordinates $(x,y)$. For $i=0,1,2,\dots$ put
+\[
+x_i=2^{-i},\qquad \ell_i=x_i-x_{i+1},\qquad m_i=2^{-i^2},\qquad y_i=\sum_{j=i}^\infty m_j\ell_j .
+\]
+Then $y_i-y_{i+1}=m_i\ell_i$, so the segment from $(x_{i+1},y_{i+1})$ to $(x_i,y_i)$ has slope $m_i$; the slopes
+decrease strictly, $m_i\le m_{i-1}/2$ for $i\ge1$, and $0<y_i\le m_ix_i$. Let
+\[
+P(x,y)=\frac{(x,y,1)}{|(x,y,1)|},\qquad u_i=P(x_i,y_i).
+\]
+The map $P$ is a diffeomorphism of the plane onto the open upper unit hemisphere, with inverse obtained by dividing the
+first two coordinates by the third. It maps a segment onto the shorter great-circle arc between the images of its
+endpoints, since the segment lies in the plane through the origin spanned by the rays of its endpoints.
+
+For $p=(x,y,1)$ and an affine vector $v=(v_1,v_2)$, write $\widehat v=(v_1,v_2,0)$. Then
+\begin{equation}\label{eq:dP}
+|dP_p(v)|^2=\frac{|\widehat v|^2}{|p|^2}-\frac{(p\cdot\widehat v)^2}{|p|^4},\qquad
+\frac{|v|}{|p|^2}\le|dP_p(v)|\le\frac{|v|}{|p|},
+\end{equation}
+where the lower bound uses $(p\cdot\widehat v)^2\le(x^2+y^2)|v|^2=(|p|^2-1)|v|^2$.
+
+For $i\ge1$ let $A_i=dP_{(x_i,y_i)}$, which is injective, and define
+\[
+w_i(m)=\frac{1}{|A_i(1,m)|},\qquad
+b_i=\frac{w_i(m_{i-1})\,m_{i-1}+w_i(m_i)\,m_i}{w_i(m_{i-1})+w_i(m_i)} .
+\]
+
+\begin{lemma}\label{lem:slopes}
+For $i\ge1$ the weights $w_i(m_{i-1})$ and $w_i(m_i)$, normalized to sum to one, lie in $[1/5,4/5]$; in
+particular $m_i<b_i<m_{i-1}$. Moreover
+\begin{equation}\label{eq:gaps}
+b_i-m_i\ge\frac{m_{i-1}}{10},\qquad m_i-b_{i+1}\ge\frac{m_i}{10},\qquad b_i-b_{i+1}\le m_{i-1}.
+\end{equation}
+Let $\Gamma_0$ be a curve in the plane through $(x_i,y_i)$ with tangent direction $(1,b_i)$ there, bounding a convex
+region which contains the open segments from $(x_i,y_i)$ to $(x_{i\pm1},y_{i\pm1})$. Then, on the unit sphere, the
+path that arrives at $u_i$ along the arc from $u_{i-1}$ and leaves along the arc to $u_{i+1}$ satisfies the law of
+reflection at $u_i$ with respect to the curve $P(\Gamma_0)$, and the reflection is transverse.
+\end{lemma}
+
+\begin{proof}
+For $i\ge1$ we have $x_i\le1/2$ and $y_i\le m_1x_1=1/4$, so $1\le|p|^2\le21/16$ at $p=(x_i,y_i,1)$. For $0\le m\le1$,
+$1\le|(1,m)|\le\sqrt2$, and \eqref{eq:dP} gives $16/21\le|A_i(1,m)|\le\sqrt2$, so $1/2\le w_i(m)\le2$. Since
+$m_0=1$, every slope involved lies in $[0,1]$, and a normalized weight is at least $(1/2)/(1/2+2)=1/5$. Then
+$b_i-m_i$ is at least $1/5$ of $m_{i-1}-m_i\ge m_{i-1}/2$, and $m_i-b_{i+1}$ is at least $1/5$ of
+$m_i-m_{i+1}\ge m_i/2$; finally $b_i-b_{i+1}\le m_{i-1}-m_{i+1}\le m_{i-1}$.
+
+The path moves through the vertices in the order of decreasing $x$. Its unit velocity on arrival at $u_i$ is
+$-w_i(m_{i-1})A_i(1,m_{i-1})$, and on departure $-w_i(m_i)A_i(1,m_i)$. Their sum is
+$-(w_i(m_{i-1})+w_i(m_i))\,A_i(1,b_i)$, a nonzero vector tangent to $P(\Gamma_0)$ at $u_i$. The sum and the difference
+of two unit vectors are orthogonal, so the difference is normal to $P(\Gamma_0)$ in the tangent plane of the sphere,
+and the departing velocity is the reflection of the arriving one in the tangent line of $P(\Gamma_0)$. Neither
+velocity is tangent to $P(\Gamma_0)$, because $A_i$ is injective and $m_i\ne b_i\ne m_{i-1}$. Both arcs lie in
+$P$ of the convex region, so the arriving velocity points out of it and the departing one into it.
+\end{proof}
+
+\section{A convex smooth interpolation}\label{sec:interp}
+
+Let $\varphi$ be the even function proportional to $\exp(-1/(1-v^2))$ for $|v|<1$ and zero elsewhere, normalized to
+have integral one. For $i\ge1$ put
+\[
+\Delta_i=b_i-b_{i+1},\quad c_i=\frac{b_i-m_i}{\Delta_i},\quad \varepsilon_i=\min(c_i,1-c_i),\quad
+\gamma_i=\frac{c_i-\varepsilon_i/2}{1-\varepsilon_i},\quad h_i=\frac{\ell_i\varepsilon_i}{4},
+\]
+and $I_i=[x_{i+1},x_i]$. By Lemma~\ref{lem:slopes}, $b_{i+1}<m_i<b_i$, so $\Delta_i>0$ and $0<c_i<1$, and
+\eqref{eq:gaps} gives $c_i\ge1/10$ and $1-c_i\ge m_i/(10m_{i-1})=2^{-(2i-1)}/10$. Hence
+\[
+\varepsilon_i\ge\frac{2^{-(2i-1)}}{10},\qquad h_i\ge\frac{2^{-3i}}{40},\qquad
+\gamma_i\ge\frac{\varepsilon_i}{2},\qquad 1-\gamma_i=\frac{1-c_i-\varepsilon_i/2}{1-\varepsilon_i}\ge\frac{\varepsilon_i}{2}.
+\]
+On $I_i$ define
+\[
+g_i(x)=\Delta_i\left[\frac{2\varepsilon_i}{\ell_i}\,\varphi\Bigl(\frac{2(x-x_{i+1})}{\ell_i}-1\Bigr)
++\frac{1-\varepsilon_i}{h_i}\,\varphi\Bigl(\frac{x-x_{i+1}-\ell_i\gamma_i}{h_i}\Bigr)\right].
+\]
+The first bump is positive on the interior of $I_i$ and all its derivatives vanish at the endpoints. The second is
+supported in $[x_{i+1}+\ell_i\gamma_i-h_i,\,x_{i+1}+\ell_i\gamma_i+h_i]$, which lies in the interior of $I_i$ because
+$\ell_i\gamma_i\ge2h_i$ and $\ell_i(1-\gamma_i)\ge2h_i$. Thus $g_i/\Delta_i$ is a probability density on $I_i$, the
+mixture with weights $\varepsilon_i$ and $1-\varepsilon_i$ of two densities that are even about $x_{i+1}+\ell_i/2$
+and $x_{i+1}+\ell_i\gamma_i$ respectively. Its mean is therefore
+$x_{i+1}+\ell_i\bigl(\varepsilon_i/2+(1-\varepsilon_i)\gamma_i\bigr)=x_{i+1}+\ell_ic_i$.
+
+For $x\in I_i$ set
+\[
+f(x)=y_{i+1}+b_{i+1}(x-x_{i+1})+\int_{x_{i+1}}^x(x-v)\,g_i(v)\,dv .
+\]
+Then $f(x_{i+1})=y_{i+1}$, $f'(x_{i+1})=b_{i+1}$, $f'(x_i)=b_{i+1}+\Delta_i=b_i$, and
+\[
+f(x_i)-y_{i+1}=\ell_ib_{i+1}+\int_{I_i}(x_i-v)\,g_i(v)\,dv=\ell_ib_{i+1}+\Delta_i\ell_i(1-c_i)=\ell_im_i ,
+\]
+so $f(x_i)=y_i$. On neighbouring intervals the definitions agree at the common endpoint in value and first derivative,
+and all derivatives of order at least two vanish there from both sides; hence $f$ is $C^\infty$ on $(0,x_1]$, with
+$f''=g_i>0$ on the interior of each $I_i$ and $f''(x_i)=0$.
+
+Each derivative of $g_i$ is bounded by differentiating the two scaled bumps: since $\Delta_i\le m_{i-1}$ and
+$\ell_i/2\ge h_i\ge2^{-3i}/40$, for each $k\ge0$ there is $C_k$, independent of $i$, with
+\[
+\sup_{I_i}|g_i^{(k)}|\le C_k\,2^{-(i-1)^2+3i(k+1)} .
+\]
+Since $x\ge2^{-i-1}$ on $I_i$, these bounds are $O(x^N)$ for every $N$ as $x\to0^+$, and so are $0\le f'\le b_i\le
+m_{i-1}$ and $0\le f\le y_i\le m_ix_i$ on $I_i$. Setting $f(0)=0$, an induction on the order of the difference
+quotients at $0$ shows that $f$ is $C^\infty$ on $[0,x_1]$ with all derivatives zero at $0$.
+
+To extend $f$ to the line, let
+\[
+H(a)=\int_0^a(a-v)\,e^{-1/v^2}\,dv\quad(a>0),\qquad H(a)=0\quad(a\le0).
+\]
+$H$ is $C^\infty$, flat at $0$, strictly convex on $(0,\infty)$ with $H''(a)=e^{-1/a^2}\ge e^{-1}$ for $a\ge1$.
+Put $f(x)=H(-x)$ for $x<0$ and $f(x)=y_1+b_1(x-x_1)+H(x-x_1)$ for $x>x_1$. The resulting $f$ is $C^\infty$, convex,
+nonnegative, tends to $+\infty$ as $|x|\to\infty$, and $f'$ is strictly increasing, since $f''>0$ except at $0$ and
+the points $x_i$.
+
+\section{The section and the billiard}\label{sec:proof}
+
+The domain $D$ is a sublevel set of a convex function built from $f$; its slice $\{z=0\}$ contains the polygonal path,
+and in higher dimensions the trajectory stays in that slice. On the unit sphere the radial projection of the path is a
+billiard path of finite length, and a radial rescaling turns it into a billiard trajectory of the cone.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $n\ge3$. Use affine coordinates $(x,y,z)$ on $\mathcal P$, with $z\in\R^{n-3}$ (absent when $n=3$), and set
+\[
+F(x,y,z)=f(x)-y+H(y-1)+|z|^2,\qquad D=\{F<0\}.
+\]
+$F$ is convex. Each of $f(x)$, $-y+H(y-1)$ and $|z|^2$ is bounded below and tends to $+\infty$ with $|x|$, $|y|$,
+$|z|$ respectively, so $F$ is proper and $D$ is bounded; $D$ is nonempty since $F(0,1,0)=-1$. A critical point of a
+convex function is a global minimum, at which $F<0$, so $0$ is a regular value and $\Gamma=\{F=0\}=\partial D$ is a
+$C^\infty$ hypersurface. Its second fundamental form in the convex orientation is the restriction of the Hessian
+$\operatorname{diag}(f''(x),H''(y-1),2I)$ to the tangent space, divided by $|\nabla F|$, and is positive semidefinite.
+$D$ is strictly convex: a segment in $\Gamma$ along which $x$ or $z$ varies contradicts the strict convexity of $f$ or of
+$|z|^2$, and one with $x,z$ fixed would make $-y+H(y-1)$ constant on an interval, which is impossible since its
+derivative is $-1$ for $y\le1$ and it is strictly convex for $y>1$.
+
+In the slice $z=0$ and for $y\le1$ the boundary is the graph $y=f(x)$. Each open segment from $(x_{i+1},y_{i+1})$ to
+$(x_i,y_i)$, $i\ge1$, lies strictly above the graph by strict convexity of $f$, and has $y\le1/4$, so it lies in $D$.
+By Lemma~\ref{lem:slopes}, applied to the curve $\Gamma\cap\{z=0\}$ (whose tangent at $(x_i,y_i)$ is $(1,f'(x_i))=(1,b_i)$),
+the polygonal path through $u_1,u_2,\dots$ on the unit sphere of $\R^3$ is a billiard path in $P(D\cap\{z=0\})$ with a
+transverse reflection at each $u_i$, $i\ge2$.
+
+For $n>3$ embed $\R^3$ as the subspace $E$ of $\R^n$ where the coordinates $X_3,\dots,X_{n-1}$ vanish. The cone is
+$\{X: X_n>0,\ F(X_1/X_n,X_2/X_n,(X_3,\dots,X_{n-1})/X_n)<0\}$, and the derivatives of its defining function in
+$X_3,\dots,X_{n-1}$ vanish on $E$ because $\partial F/\partial z=2z$. So on $E$ the normal to $\partial K$ lies in $E$,
+reflection preserves $E$, and a billiard trajectory of $K\cap E$ is a billiard trajectory of $K$. It is therefore enough
+to treat $n=3$.
+
+Start at an interior point of the arc from $u_1$ to $u_2$ and let $s$ be arclength along the spherical path, $u(s)$ the
+position and $S$ the total length. Each arc is the image under $P$ of a segment of length $\ell_i\sqrt{1+m_i^2}$, and
+$|dP_p(v)|\le|v|$ by \eqref{eq:dP}, so
+\[
+0<S\le\sqrt2\sum_{i\ge1}\ell_i=\sqrt2\,x_1<\frac\pi2 .
+\]
+For $0\le s<S$ put
+\[
+t=\cot(S-s)-\cot S,\qquad Q(t)=\frac{u(s)}{\sin(S-s)} .
+\]
+This is the radial rescaling of \cite[Equation~(9)]{MYexample} at the parameter value for which the radius tends to
+infinity \cite[Lemma~2]{MYexample}. Here $dt/ds=1/\sin^2(S-s)>0$ and $t\to+\infty$ as $s\to S$. On each arc
+\[
+\frac{dQ}{dt}=\cos(S-s)\,u(s)+\sin(S-s)\,u'(s),
+\]
+which has norm one because $u$ and $u'$ are orthonormal, and is constant because its derivative in $s$ is
+$\sin(S-s)(u''+u)=0$ on a great circle. So $Q$ moves with unit speed along straight segments, which lie in $K$ because
+their radial projections lie in $P(D)$. At a reflection point the tangent space of $\partial K$ contains the radial
+direction $u$, and its intersection with the tangent plane of the sphere is the tangent line of $P(\Gamma)$; the normal
+to $\partial K$ is the normal of $P(\Gamma)$ in the sphere. So the law of reflection in $K$ keeps the component
+$\cos(S-s)u$ and reflects $u'$ in the tangent line of $P(\Gamma)$, which is what the spherical path does. Since
+$\sin(S-s)>0$ and the spherical reflections are transverse, so are the reflections of $Q$. There are infinitely many,
+their times tend to $+\infty$, and $|Q|=1/\sin(S-s)\ge1$.
+\end{proof}
+
+\begin{remark}\label{rem:finite}
+For $0<c<\pi/2$ the same computation applies to $Q_c=u(s)/\sin(S+c-s)$ with time $t=\cot(S+c-s)-\cot(S+c)$. This is a
+unit-speed billiard trajectory of the same cone, and its reflections accumulate at the time $\cot c-\cot(S+c)$, at the
+point $u(S)/\sin c$ of $\partial K$; this corresponds to \cite[Lemma~2(2)]{MYexample}. Here $u(S)=P(0,0)$, and at
+$(0,0)$ the function $f$ is flat to infinite order, so the curvature of $\Gamma$ vanishes to infinite order at the
+accumulation point. In dimension three the curvature of $\Gamma$ vanishes exactly at $(0,0)$, at the points
+$(x_i,y_i)$ with $i\ge1$, where $f''=0$, and at the point $(0,y^*)$ with $y^*>1$ where $\Gamma$ meets the $y$-axis
+above, since there $f'(0)=f''(0)=0$.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Let $\Gamma$ be a strictly convex closed $C^\infty$ hypersurface whose second fundamental form is positive
+semidefinite and degenerates only to finite order (for instance, a real-analytic strictly convex $\Gamma$). Does every
+billiard trajectory in the cone over $\Gamma$ have finitely many reflections? Our section is flat to infinite order
+at the accumulation point. The construction prescribes $f''$ freely on each interval $I_i$, and it vanishes at
+every $x_i$. If instead $f''$ vanishes to a finite order $N$ at $0$, then $f''(x)=x^Nk(x)$ with $k$ smooth and
+$k(0)\ne0$, so near the accumulation point the boundary is no longer at our disposal; with slopes $m_i=x_i^{N+1}$ the
+bumps of Section~\ref{sec:interp} have widths comparable to $x_i$, and the bound on $g_i^{(k)}$ fails for $k>N$. The
+question is then one about the reflections near a fixed curve whose curvature behaves like a power of the distance.
+\item The remaining parts of \cite[\S9.7(3)]{BM}: can the cone over a section whose second fundamental form is
+indefinite, or over a section of another topological type (for instance a torus), have trajectories with infinitely
+many reflections, and which sections force finitely many? Our argument is local: it uses $\Gamma$ only near the
+points $(x_i,y_i)$ and their limit, and the segments of the path lie in a fixed compact part of $D$. It gives no
+information on sections for which every trajectory might have finitely many reflections; that needs a global
+argument, such as the one of \cite{MYfinite} for positive definite forms.
+\item How fast can the number of reflections grow? In the construction above the angle of incidence on the sphere at
+$u_i$ is of order $2^{-(i-1)^2}$ and the reflection times grow like $2^i$, so the number of reflections up to time $T$
+grows like $\log T$. What are the possible growth rates for cones over $C^\infty$ sections with semidefinite second
+fundamental form? Our estimates concern one trajectory; a bound for all trajectories needs the uniform control that
+\cite{MYfinite} obtains from a positive lower bound on the curvature, which is absent here.
+\end{enumerate}
+
+\section*{Code and data availability}
+No computation is needed for the proof. The script \texttt{check\_orbit.py} (Python~3, standard library only) follows
+the trajectory of Theorem~\ref{thm:main} through its first nineteen reflections, at $u_2,\dots,u_{20}$, with 180-digit decimal arithmetic. It
+checks the moments and supports of the interpolating densities exactly. At each collision it computes the time, the
+angle of incidence and the residual in the law of reflection, and for each flight the distance of its line from the
+vertex. Its output is \texttt{CHECK.log}. Both are distributed with the source files at
+\url{https://github.com/yspennstate/smooth-cone-billiard-infinitely-many-reflections}. The work used Math
+Brain~\cite{MathBrainRepo}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which Question~9.7(3) of Bialy and Mironov \cite{BM} was taken. Three AI
+sessions worked on it: two OpenAI Codex sessions (model gpt-6.2-sol) and one Claude Opus 5.5 (Anthropic) session, which
+consulted a second Claude model acting as reviewer. One Codex session gave the construction, the proof of
+Theorem~\ref{thm:main} and the check script; the other refereed the written proof. The Claude session checked the
+proof by hand, checked the citations against the sources (the arXiv versions and bibliographic databases), added the
+finite-time remark, and wrote the present text and the open problems. The script \texttt{check\_orbit.py} was run and
+its output is in the repository. The construction and the result are new; the setting and the question are those of
+Mironov and Yin \cite{MYfinite,MYexample} and Bialy and Mironov \cite{BM}. No proof assistant was used. The human
+author directed and authorized the final release of this paper, stands behind every mathematical claim, citation and
+any remaining error, and assumes full and sole scholarly responsibility.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{9}
+\bibitem{BM}
+M.~Bialy and A.~E.~Mironov, \emph{Integrable billiards and related topics}, in: Proceedings of the International
+Congress of Mathematicians 2026, Vol.~5, 42--58. \url{https://doi.org/10.1137/25m1804078}; arXiv:2510.03790.
+
+\bibitem{MYfinite}
+A.~E.~Mironov and S.~Yin, \emph{Birkhoff billiards inside cones}, Adv.\ Math.\ \textbf{501} (2026), Paper
+No.~111101. \url{https://doi.org/10.1016/j.aim.2026.111101}; arXiv:2501.12843.
+
+\bibitem{MYexample}
+A.~E.~Mironov and S.~Yin, \emph{Billiard trajectories inside cones}, Regul.\ Chaotic Dyn.\ \textbf{30} (2025), no.~4,
+688--710. \url{https://doi.org/10.1134/S156035472504015X}; arXiv:2502.01997.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}

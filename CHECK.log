@@ -1,0 +1,13 @@
+exact interpolation: mass=1, mean=1/2, midpoint=5/32
+decimal digits=180, tail index=256, seed=none
+analytic upper bound on tail angle error (apart from rounding): 2.147050E-232
+moment and support checks: intervals 1..20
+i  collision_time        |incoming normal|   reflection residual
+ 2    1.060124170450E+0     4.9648644728E-2     1.1562445632E-179
+ 3    5.064135062923E+0     3.7784490066E-3     4.4280157982E-180
+ 4    1.306414275074E+1     6.0558231673E-5     3.4202243056E-180
+ 8    2.530641427517E+2    3.4693410728E-18     1.0015841668E-180
+16    6.553306414275E+4    1.4149498554E-73     4.0000000171E-180
+20    1.048573064143E+6   1.0151767349E-115     1.1444091797E-185
+min incidence=1.015177E-115, max reflection residual=1.156245E-179
+max error in flight-line distance from vertex=6.500000E-179
