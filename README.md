@@ -1,5 +1,7 @@
 # A smooth convex cone with semidefinite second fundamental form whose billiard has infinitely many reflections
 
+[Paper (PDF)](smooth-cone-billiard-infinitely-many-reflections.pdf)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25158485.svg)](https://doi.org/10.5281/zenodo.25158485)
 
 Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
